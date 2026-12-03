@@ -1,11 +1,15 @@
 from pydantic import BaseModel, ConfigDict
+
+
 class NoteCreate(BaseModel):
     title: str
     content: str
 
+
 class NoteUpdate(BaseModel):
     title: str
     content: str
+
 
 class Note(BaseModel):
     id: int
