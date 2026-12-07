@@ -7,7 +7,6 @@ from app.db.base import Base, engine
 
 @asynccontextmanager
 async def lifespan(app):
-    Base.metadata.create_all(engine)
     yield
 
 
