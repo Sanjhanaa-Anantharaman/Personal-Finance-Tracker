@@ -34,26 +34,26 @@ use upi if wallet
 TABLES
 
 Users
-ID - sting, Primary Key
+ID - int, Primary Key
 Email - string, Unique, Not Null
 password_hashed - string, not null
 created_at - timestamp, default current timestamp
 
 Accounts
-ID - string, Primary Key
-User_ID - string, Foreign Key (Users.ID), Not Null
+ID - int, Primary Key
+User_ID - int, Foreign Key (Users.ID), Not Null
 Name - string, Not Null
 bank name - string, Not Null
 created_at - timestamp, default current timestamp
 
 Categories
-ID - string, Primary Key
-User_ID - string, Foreign Key (Users.ID) nullable because of default categories available for each user
+ID - int, Primary Key
+User_ID - int, Foreign Key (Users.ID) nullable because of default categories available for each user
 Name - string, Not Null
 
 Transactions
-ID - sting, Primary Key
-account_id - string, Foreign Key (Accounts.ID), Not Null
+ID - int, Primary Key
+account_id - int, Foreign Key (Accounts.ID), Not Null
 booked_date - date, Not Null
 amount - integer, Not Null
 description - string, Not Null
