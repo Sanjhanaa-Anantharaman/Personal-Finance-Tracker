@@ -56,9 +56,10 @@ def test_create_checks_account_ownership_and_builds_dedupe_hash(db: Session):
 
     transaction = transactions.create(db, owner.id, account.id, data)
     assert transaction is not None
-    assert transaction.dedupe_hash == hashlib.sha256(
-        b"2026-12-07|-1250|Coffee"
-    ).hexdigest()
+    assert (
+        transaction.dedupe_hash
+        == hashlib.sha256(b"2026-12-07|-1250|Coffee").hexdigest()
+    )
     assert transactions.get(db, owner.id, transaction.id) is not None
     assert transactions.get(db, other_user.id, transaction.id) is None
     assert transactions.set_category(db, other_user.id, transaction.id, None) is None
@@ -188,10 +189,13 @@ def test_transaction_api_routes_and_filters(
     second_id = second.json()["id"]
     third_id = third.json()["id"]
 
-    assert client.patch(
-        f"/transactions/{first_id}",
-        json={"category_id": travel.id},
-    ).status_code == 200
+    assert (
+        client.patch(
+            f"/transactions/{first_id}",
+            json={"category_id": travel.id},
+        ).status_code
+        == 200
+    )
     patched = client.patch(
         f"/transactions/{second_id}",
         json={"category_id": food.id},
@@ -231,7 +235,10 @@ def test_transaction_api_routes_and_filters(
     assert fetched.status_code == 200
     assert fetched.json()["id"] == second_id
     assert client.get(f"/transactions/{other_transaction.id}").status_code == 404
-    assert client.patch(
-        "/transactions/999",
-        json={"category_id": food.id},
-    ).status_code == 404
+    assert (
+        client.patch(
+            "/transactions/999",
+            json={"category_id": food.id},
+        ).status_code
+        == 404
+    )

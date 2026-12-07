@@ -12,16 +12,18 @@ from app.models.user import UserModel
 @pytest.fixture
 def db():
     engine = create_engine(
-        'sqlite://',
-        connect_args={'check_same_thread': False},
+        "sqlite://",
+        connect_args={"check_same_thread": False},
         poolclass=StaticPool,
     )
     Base.metadata.create_all(engine)
     session = sessionmaker(bind=engine)()
-    session.add_all([
-        UserModel(email='a@b.com', password_hashed='x'),
-        UserModel(email='c@d.com', password_hashed='x'),
-    ])
+    session.add_all(
+        [
+            UserModel(email="a@b.com", password_hashed="x"),
+            UserModel(email="c@d.com", password_hashed="x"),
+        ]
+    )
     session.commit()
     yield session
     session.close()
